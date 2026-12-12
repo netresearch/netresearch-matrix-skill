@@ -35,7 +35,7 @@ skills/matrix-announcement/    # Content guidance for structured announcements (
 commands/work-update.md   # /work-update slash command template
 .claude-plugin/plugin.json   # Plugin manifest — lists all three skills
 docs/{ARCHITECTURE.md, SECURITY-ASSURANCE.md, specs/ (OKF designs), exec-plans/}
-Build/Scripts/   # CI validation
+Build/Scripts/pin-cli-release.py   # Regenerates the matrix-e2ee-cli pin in _lib/cli_release.json
 scripts/verify-harness.sh   # Harness maturity checker
 .github/workflows/   # lint, release, harness-verify, auto-merge-deps, eval-validate
 ```
