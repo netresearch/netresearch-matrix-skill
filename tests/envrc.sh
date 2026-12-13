@@ -10,6 +10,12 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 ENVRC="$ROOT/.envrc"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+# The fixtures see neither the caller's Git configuration nor its repository:
+# a global core.hooksPath would show once .envrc removes the local one, and an
+# inherited GIT_DIR would send the writes of the fixtures to the caller's
+# repository.
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+while read -r var; do unset "$var"; done < <(git rev-parse --local-env-vars)
 fail=0
 check() {
   local name=$1 got=$2 want=$3
