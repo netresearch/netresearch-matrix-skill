@@ -16,4 +16,6 @@
 #   - .github/dependabot.yml  (when the repo has npm fixtures/devcontainers
 #     beyond the guaranteed github-actions + composer ecosystems)
 template: skill
-intentional-drift: []
+intentional-drift:
+  - path: .github/workflows/tests.yml
+    reason: runs its unittest suites under skills/ in its own job; the default globs match none of them
