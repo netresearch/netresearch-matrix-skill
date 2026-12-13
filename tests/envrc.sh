@@ -11,7 +11,15 @@ ENVRC="$ROOT/.envrc"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 fail=0
-check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1: expected [$3], got [$2]"; fail=1; fi; }
+check() {
+  local name=$1 got=$2 want=$3
+  if [[ "$got" == "$want" ]]; then
+    echo "ok   $name"
+  else
+    echo "FAIL $name: expected [$want], got [$got]"
+    fail=1
+  fi
+}
 
 stub_dir="$work/bin"
 mkdir -p "$stub_dir"
