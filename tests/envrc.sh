@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Lufox Digital GmbH
+#
 # Checks the hook setup in .envrc: the legacy core.hooksPath is removed only
 # when pre-commit is available, another value is kept and the refusal of
 # pre-commit install is shown, and a missing pre-commit changes nothing.
