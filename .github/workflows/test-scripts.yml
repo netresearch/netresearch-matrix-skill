@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Lufox Digital GmbH
+name: Test Scripts
+
+# Runs the repository's shell tests under tests/ (for example tests/envrc.sh,
+# which checks that .envrc installs the pre-commit hooks). No other workflow
+# here executes them: tests.yml runs only the Python unittest suites under skills/.
+# Thin caller of the shared script-check reusable, so the checkout pin and
+# harden-runner are maintained centrally. The tests need only git and bash,
+# both preinstalled on the runner.
+#
+# The pull_request trigger has no paths filter: a required check that a
+# workflow skips for a pull request stays "expected" and blocks the merge, so
+# the check can only be required when it reports on every pull request.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  merge_group:
+
+permissions: {}
+
+jobs:
+  script-tests:
+    uses: lufox-digital/.github/.github/workflows/script-check.yml@main
+    permissions:
+      contents: read
+    with:
+      # Every shell test in tests/, discovered rather than listed, so a test
+      # added later runs in CI without a workflow change.
+      check-cmd: >-
+        for t in tests/*.sh; do
+          echo "── $t"; bash "$t" || exit 1;
+        done
