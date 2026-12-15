@@ -30,7 +30,7 @@ repos:
         args: [--allow-multiple-documents]
 
   - repo: https://github.com/lufox-digital/skill-repo-skill
-    rev: v4.5.4
+    rev: v4.5.6
     hooks:
       - id: validate-skill
       - id: check-version-parity
