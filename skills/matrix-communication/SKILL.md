@@ -7,7 +7,7 @@ license: "(MIT AND CC-BY-SA-4.0). See LICENSE-MIT and LICENSE-CC-BY-SA-4.0"
 compatibility: "Requires uv (runs the scripts on Python 3.11 or later). Matrix homeserver access. E2EE downloads the pinned matrix-e2ee-cli binary on first use."
 metadata:
   author: Lufox Digital GmbH
-  version: "6.2.1"
+  version: "6.2.2"
   repository: https://github.com/lufox-digital/matrix-skill
 allowed-tools: Read Write
 ---

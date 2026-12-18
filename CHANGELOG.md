@@ -9,6 +9,12 @@ For the canonical narrative version of each release (rewritten after CI publishe
 
 ## [Unreleased]
 
+## [6.2.2] - 2026-12-18
+
+### Changed
+
+- For contributors: `.envrc` runs `pre-commit install` for the hooks of `.pre-commit-config.yaml` instead of pointing `core.hooksPath` at `Build/hooks`. When `pre-commit` is available, it first removes a `core.hooksPath` of `Build/hooks` left by earlier versions; a failed install prints the message of `pre-commit`. The `Build/hooks/pre-push` version check is gone: the release workflow stops before it builds or publishes anything when the tag differs from `.claude-plugin/plugin.json`.
+
 ## [6.2.1] - 2026-12-12
 
 ### Security
@@ -602,7 +608,8 @@ Added the **`matrix-administration` skill** — Synapse server operations (snaps
 
 Older releases (before this changelog was introduced) are documented on the [releases page](https://github.com/netresearch/matrix-skill/releases).
 
-[Unreleased]: https://github.com/netresearch/matrix-skill/compare/v6.2.1...HEAD
+[Unreleased]: https://github.com/netresearch/matrix-skill/compare/v6.2.2...HEAD
+[6.2.2]: https://github.com/netresearch/matrix-skill/compare/v6.2.1...v6.2.2
 [6.2.1]: https://github.com/netresearch/matrix-skill/compare/v6.2.0...v6.2.1
 [6.2.0]: https://github.com/netresearch/matrix-skill/compare/v6.1.1...v6.2.0
 [6.1.1]: https://github.com/netresearch/matrix-skill/compare/v6.1.0...v6.1.1
