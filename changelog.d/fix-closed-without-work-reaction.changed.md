@@ -1,0 +1,1 @@
+- Ticket notifications: ❌ marks a ticket closed without work (a duplicate, rejected, won't do), so the room no longer reads it as done like ✅.
