@@ -61,7 +61,7 @@ when changing semantics here, keep them in sync:
 | 🩹 | Patch provided | A patch, hotfix or solution is provided; the acute problem is solved for now |
 | ⏳ | Waiting/queued | Nobody actively on it (NOT "in progress" — that is ▶️) |
 | 🚀 | Deployed/Shipped | Indicate release |
-| ❌ | Attempt failed | Distinct from 👎 (declining) and ↩️ (questions) |
+| ❌ | Attempt failed | Distinct from 👎 (declining) and ↩️ (questions). On a ticket notification it means something else, see below |
 | 👀 | Looking at it | No commitment to work on it |
 | ↩️ | Back to reporter | Went back with questions |
 | 💡 | Helpful | This message taught me something |
@@ -81,10 +81,11 @@ these messages, so an agent that works on a ticket reacts to its notification:
 |-------|---------|
 | ▶️ | An agent is working on the ticket right now |
 | 🩹 | A patch, hotfix or solution is provided: the acute problem is solved for now |
-| ✅ | Done: the ticket is in QA, Resolved or Closed |
+| ✅ | Done: the ticket is in QA, or Resolved or Closed after the work was done |
+| ❌ | Closed without work: a duplicate, rejected, won't do |
 | 🤖 | An agent works or worked on this ticket. Here it is NOT a read-receipt |
 
-The same reactions go on every other automated notification whose symptom an
+The same reactions except ❌ go on every other automated notification whose symptom an
 agent works on: a failed build or deploy, a dependency-bot warning, an
 application error forwarded by a webhook. ✅ there means the symptom is
 resolved for good or explained with no change needed; 🩹 means a patch,
@@ -100,8 +101,8 @@ only an error message, match its text and the time the symptom occurred.
 
 Rules:
 
-1. Set at most ONE of ▶️, 🩹 or ✅ per notification, and always 🤖 next to it.
-   When none of the three applies, the notification carries no status (rules 3
+1. Set at most ONE of ▶️, 🩹, ✅ or ❌ per notification, and always 🤖 next to it.
+   When none of the four applies, the notification carries no status (rules 3
    and 4).
 2. Change the status with ONE call: `--replace` sets the new status and
    removes the account's own reactions with the old ones. The script finds
@@ -109,13 +110,15 @@ Rules:
    new status first, and it does not send a status the account already set.
 3. Set ▶️ + 🤖 when the agent claims the ticket, swap to 🩹 once a patch,
    hotfix or solution is provided and the acute problem is solved for now,
-   swap to ✅ when the ticket goes to QA or is resolved. An agent that stops
-   while none of the three applies, for example because its MR or PR waits for
+   swap to ✅ when the ticket goes to QA or is resolved. A ticket closed
+   without work, for example as a duplicate of another ticket, gets ❌ instead
+   of ✅, so the room does not read it as done work. An agent that stops
+   while none of the four applies, for example because its MR or PR waits for
    review or it waits for information, removes ▶️ (`--remove`) and sets no
    status; 🤖 stays.
 4. Before reporting the work done, compare each status you set with the
    ticket's live status. A person can move the ticket after you: a ticket
-   someone reopened loses ✅ (`--remove`) and carries no status until one
+   someone reopened loses ✅ or ❌ (`--remove`) and carries no status until one
    applies again, such as ▶️ when work on it resumes. 🤖 stays. `--list` shows
    what the account has set on a notification; `--list --all-senders --json`
    shows every member's reactions, so an agent sees whether somebody else already set a status.
@@ -130,10 +133,11 @@ Rules:
 
 ```bash
 R="${CLAUDE_SKILL_DIR}/scripts/matrix-react.py"
-PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "$R" ROOM '$eventId' "▶️" --replace "🩹" "✅"   # claim
+PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "$R" ROOM '$eventId' "▶️" --replace "🩹" "✅" "❌"   # claim
 PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "$R" ROOM '$eventId' "🤖"
-PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "$R" ROOM '$eventId' "🩹" --replace "▶️" "✅"   # patch/hotfix provided
-PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "$R" ROOM '$eventId' "✅" --replace "▶️" "🩹"   # QA / resolved
+PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "$R" ROOM '$eventId' "🩹" --replace "▶️" "✅" "❌"   # patch/hotfix provided
+PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "$R" ROOM '$eventId' "✅" --replace "▶️" "🩹" "❌"   # QA / resolved
+PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "$R" ROOM '$eventId' "❌" --replace "▶️" "🩹" "✅"   # closed without work
 PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "$R" ROOM '$eventId' "▶️" --remove               # take one back
 PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "$R" ROOM '$eventId' --list                      # what this account has set
 PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "$R" ROOM '$eventId' --list --all-senders        # every member's reactions
