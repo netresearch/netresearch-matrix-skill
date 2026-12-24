@@ -9,6 +9,12 @@ For the canonical narrative version of each release (rewritten after CI publishe
 
 ## [Unreleased]
 
+## [6.2.3] - 2026-12-24
+
+### Changed
+
+- Ticket notifications: ❌ marks a ticket closed without work (a duplicate, rejected, won't do), so the room no longer reads it as done like ✅.
+
 ## [6.2.2] - 2026-12-18
 
 ### Changed
@@ -608,7 +614,8 @@ Added the **`matrix-administration` skill** — Synapse server operations (snaps
 
 Older releases (before this changelog was introduced) are documented on the [releases page](https://github.com/netresearch/matrix-skill/releases).
 
-[Unreleased]: https://github.com/netresearch/matrix-skill/compare/v6.2.2...HEAD
+[Unreleased]: https://github.com/netresearch/matrix-skill/compare/v6.2.3...HEAD
+[6.2.3]: https://github.com/netresearch/matrix-skill/compare/v6.2.2...v6.2.3
 [6.2.2]: https://github.com/netresearch/matrix-skill/compare/v6.2.1...v6.2.2
 [6.2.1]: https://github.com/netresearch/matrix-skill/compare/v6.2.0...v6.2.1
 [6.2.0]: https://github.com/netresearch/matrix-skill/compare/v6.1.1...v6.2.0
