@@ -7,7 +7,7 @@ license: "(MIT AND CC-BY-SA-4.0). See LICENSE-MIT and LICENSE-CC-BY-SA-4.0"
 compatibility: "Requires uv (runs the scripts on Python 3.11 or later; stdlib only) + a Matrix access token belonging to a Synapse server-admin user. Optional: graphviz `dot` for SVG. Synapse 1.x with admin API enabled."
 metadata:
   author: Lufox Digital GmbH
-  version: "6.2.2"
+  version: "6.2.3"
   repository: https://github.com/lufox-digital/matrix-skill
 allowed-tools: Bash(dot:*) Read Write
 ---
