@@ -353,7 +353,8 @@ shows, and what the legacy push rule reads.
 A name that does not appear in the text is not inserted. The mention still
 notifies; silently rewriting a message to add a name the author did not type is
 worse than a missing pill. A name already written as a `matrix.to` link is left
-alone rather than wrapped twice.
+alone rather than wrapped twice. With `--formatted-body-file` the HTML goes out
+as it is, without a pill; write the `matrix.to` link into the file.
 
 By hand, without the flag:
 

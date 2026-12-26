@@ -1,11 +1,11 @@
 {
   "repository": "lufox-digital/matrix-e2ee-cli",
-  "version": "0.4.1",
+  "version": "0.4.3",
   "assets": {
-    "matrix-e2ee-cli-aarch64-apple-darwin": "ba152f347371dc717343dd607866b5250ccd8db8a0fa9e6c4e1a343764768e76",
-    "matrix-e2ee-cli-aarch64-unknown-linux-musl": "4977c1872684967f96a4fffbc2afb9212474fa27ea9f65ddd75764178a974438",
-    "matrix-e2ee-cli-x86_64-apple-darwin": "9aaddfa9a8fc0da77d5e5c5e91dd5b3c087d5290a15cc748083097117e839c3e",
-    "matrix-e2ee-cli-x86_64-pc-windows-msvc.exe": "e74358501c8be84d39c9a5092420b7f15c2c3317296c61b81eae8c0449845a1c",
-    "matrix-e2ee-cli-x86_64-unknown-linux-musl": "4380e43d726d84159fb08f6392370b79122786d725c89b3938ec93f0fe7c6fd5"
+    "matrix-e2ee-cli-aarch64-apple-darwin": "8f65b23715576d2a2365c7b18a64b008e21366b6901b7d573487e648ac8deca5",
+    "matrix-e2ee-cli-aarch64-unknown-linux-musl": "b46121db0813ae5f9e295f92aec0775802818e938d6ab4fc3852c7e437f40a2c",
+    "matrix-e2ee-cli-x86_64-apple-darwin": "6d6adcd741ec04da5340b3d679fd734a03d2322020c6e2f2e9f77e843d83ca35",
+    "matrix-e2ee-cli-x86_64-pc-windows-msvc.exe": "ceb29a86f421c514eec73535ad7343456f05427c303e3c8af4b90f5e6d047f40",
+    "matrix-e2ee-cli-x86_64-unknown-linux-musl": "02d9847f7b0b165f9105a2bd07bb2e7c2073c3b0eef4b67be6edaa254f997137"
   }
 }

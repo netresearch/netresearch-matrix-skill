@@ -222,8 +222,8 @@ GET /room_keys/keys?version={version}
 
 `matrix-read-e2ee.py` and `matrix-read.py` read the last messages, decrypted;
 while `matrix-watchd.py` runs they go through the daemon (matrix-e2ee-cli
-0.4.0 or later, and a daemon started from that version). For raw events and
-deeper history than `--limit` covers, the plain `/messages` endpoint pages
+0.4.0 or later, and a daemon started from that version; from 0.4.2 on for more
+than 1000 events). For raw events and deeper history than `--limit` covers, the plain `/messages` endpoint pages
 backwards as far as you need. It returns events as the homeserver stores them,
 so only *unencrypted* ones are readable, such as the unencrypted posts of a
 webhook, an RSS feed or a bridge; an encrypted event, from a bridge or anyone
@@ -256,6 +256,13 @@ fi
 ```
 
 The response holds `chunk` (the events, newest first) and `end` (pass it back as `from`).
+
+**To follow one webhook or bot through months, filter by sender:**
+`filter={"senders":["@_webhookhs_name:server"]}`. Each page then holds only its
+events, so 400 posts of one webhook, four months back, took 4 requests. This
+shows gaps in a daily message at once. The full user ID of a webhook stands in
+`sender` of `matrix-read-e2ee.py ROOM --json --limit N`, with an `N` that reaches
+back to one of its posts.
 
 **Keep `m.room.encrypted` in the filter even though you cannot read those events.** With
 `m.room.message` alone the encrypted traffic is not merely unreadable, it is invisible,

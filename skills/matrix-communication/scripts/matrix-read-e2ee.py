@@ -37,7 +37,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("room", help="Room ID, alias, name or matrix.to link")
     parser.add_argument(
-        "--limit", "-l", type=int, help="Number of messages (default: 10)"
+        "--limit", "-l", type=int, help="Number of room events (default: 10)"
     )
     parser.add_argument(
         "--request-keys",

@@ -1,0 +1,1 @@
+- The pinned matrix-e2ee-cli is 0.4.3 (`skills/matrix-communication/scripts/_lib/cli_release.json`). Restart a running `matrix-watchd.py` after the upgrade: one that was started with 0.4.1 or earlier refuses `--formatted-body-file` and still reads at most 1000 events, and one from 0.4.2 ends a long read with an error, without the events it already has, when a later request fails.

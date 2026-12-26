@@ -1,0 +1,1 @@
+- `matrix-send-e2ee.py --formatted-body-file FILE` sends your own HTML as `formatted_body`, encrypted like every message; the message argument is then the plain text.

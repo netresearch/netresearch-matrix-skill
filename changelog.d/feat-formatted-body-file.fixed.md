@@ -1,0 +1,1 @@
+- `matrix-read-e2ee.py --limit N` and `matrix-fetch-keys.py --limit N` go on past the 1000 events that Synapse returns for one request, and warn when they stop early.

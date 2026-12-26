@@ -24,7 +24,7 @@ Arguments:
                 matrix.to link
 
 Options:
-    --limit N   Number of messages to retrieve [default: 10]
+    --limit N   Number of room events to read [default: 10]
     --json      Output as JSON
     --help      Show this help
 
@@ -50,7 +50,7 @@ def build_parser() -> argparse.ArgumentParser:
         "room", help="Room alias (#room:server), room ID (!id:server), or room name"
     )
     parser.add_argument(
-        "--limit", "-l", type=int, help="Number of messages (default: 10)"
+        "--limit", "-l", type=int, help="Number of room events (default: 10)"
     )
     parser.add_argument("--json", action="store_true", help="Output as JSON")
     parser.add_argument("--debug", action="store_true", help="Ignored")
