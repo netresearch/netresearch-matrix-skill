@@ -559,6 +559,37 @@ class TranslationTests(WrapperTestCase):
         self.assertIn("not allowed with argument", result.stderr)
         self.assertEqual(self.calls(), [])
 
+    def test_send_formatted_body_file(self):
+        self.assertTranslates(
+            "matrix-send-e2ee.py",
+            ["!o:e", "plain", "--notice", "--formatted-body-file", "/tmp/b.html"],
+            [
+                "send",
+                "--notice",
+                "--formatted-body-file",
+                "/tmp/b.html",
+                "!o:e",
+                "--",
+                "plain",
+            ],
+        )
+
+    def test_send_formatted_body_file_is_refused_with_emote_and_plaintext(self):
+        for flag in ("--emote", "--plaintext"):
+            with self.subTest(flag=flag):
+                self.assertRefused(
+                    "matrix-send-e2ee.py",
+                    ["!o:e", "hi", "--formatted-body-file", "/tmp/b.html", flag],
+                    "--formatted-body-file cannot be combined",
+                )
+
+    def test_send_format_is_no_short_form_of_formatted_body_file(self):
+        # matrix-send.py has --format; argparse would complete it here to
+        # --formatted-body-file and send a file named "markdown".
+        self.assertRefused(
+            "matrix-send-e2ee.py", ["!o:e", "hi", "--format", "markdown"], "--format"
+        )
+
     def test_send_to_with_an_operand_after_the_separator(self):
         self.assertTranslates(
             "matrix-send-e2ee.py",

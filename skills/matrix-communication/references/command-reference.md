@@ -73,6 +73,16 @@ set +H && PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --dire
   read it. Only for a bot that cannot decrypt, such as a hookshot bridge
   without encryption (`hookshot-integration.md`). Mutually exclusive with
   `--trust-unverified-devices`.
+- `--formatted-body-file FILE` sends your own HTML, for example a collapsible
+  `<details>` block, which the Markdown input escapes. The HTML in `FILE` goes
+  out unchanged as `formatted_body`, encrypted like every message. `message` is
+  then the plain text for notifications and clients without HTML, and is not
+  read as Markdown, so write it as a complete short version. `bot_prefix` goes
+  before both. `--mention` still notifies but puts no pill into the HTML; write
+  `<a href="https://matrix.to/#/@user:server">user</a>` into `FILE` for one. Not
+  with `--emote` or `--plaintext`. It needs matrix-e2ee-cli 0.4.2: a
+  `matrix-watchd.py` started from an older version refuses the message and asks
+  for a daemon restart.
 - In an encrypted room the message key goes to verified devices only. If the
   room has unverified devices, the send is refused and lists them. Verify them,
   or pass `--trust-unverified-devices` to share this one message's key with
@@ -110,6 +120,15 @@ N above 0 any reaction can be missing from the list, empty or not. It needs
 matrix-e2ee-cli 0.4.1: a `matrix-watchd.py` started from an older version
 ignores the flag, and the command then stops and asks for a daemon restart
 instead of listing only your own reactions.
+
+`--limit` counts events of the room, reactions and joins included, so fewer
+messages than `N` come back in a complete read too. The read ends at `N` events
+or at the start of the history. When it ends earlier, for example after 30
+seconds, it prints `warning: read only X of N events, and the history may go on`
+on stderr. This needs
+matrix-e2ee-cli 0.4.2: with a `matrix-watchd.py` started from an older version,
+a read ends at the server's limit (1000 events on Synapse) without a warning, so
+restart the daemon first.
 
 `--json` output carries `format` and `formatted_body` next to `body` when the
 event has them. `body` is only the plain-text fallback and can differ from what
@@ -215,7 +234,7 @@ fails the doctor (exit 1, also with `--json`), because every script needs it;
 | React | `matrix-react.py` | — |
 | Delete | `matrix-redact.py` | — |
 
-`matrix-send.py`, `matrix-read.py` and `matrix-edit.py` run the same matrix-e2ee-cli commands as their `-e2ee` siblings: encrypted in an encrypted room, unencrypted in an unencrypted one. They keep their older options and lack the newer ones (`--to`, `--mention`, `--trust-unverified-devices`, `--request-keys`). `matrix-send.py --format text` is refused: the CLI always renders Markdown. `matrix-read.py` prints the messages newest first, in the format of `matrix-read-e2ee.py`.
+`matrix-send.py`, `matrix-read.py` and `matrix-edit.py` run the same matrix-e2ee-cli commands as their `-e2ee` siblings: encrypted in an encrypted room, unencrypted in an unencrypted one. They keep their older options and lack the newer ones (`--to`, `--mention`, `--trust-unverified-devices`, `--formatted-body-file`, `--request-keys`). `matrix-send.py --format text` is refused: the CLI always renders Markdown. `matrix-read.py` prints the messages newest first, in the format of `matrix-read-e2ee.py`.
 
 ## Config
 

@@ -31,7 +31,7 @@ from _lib.wrapper import Unsupported, exit_with, refuse, room_chooser
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Fetch missing room keys")
     parser.add_argument("room", help="Room ID, alias, name or matrix.to link")
-    parser.add_argument("--limit", type=int, help="Messages to scan (default: 100)")
+    parser.add_argument("--limit", type=int, help="Room events to scan (default: 100)")
     parser.add_argument(
         "--sync-time", type=int, help="Seconds to wait for keys (default: 60)"
     )

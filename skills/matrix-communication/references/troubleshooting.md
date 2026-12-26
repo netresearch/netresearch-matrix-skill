@@ -60,11 +60,12 @@ changes nothing — add the room and restart the daemon, then backfill.
 
 Read back to the last message you actually saw, not to the last message the
 daemon logged: those differ by exactly the outage. **This read is best-effort
-recent history**: `matrix-read-e2ee.py` issues a single `room_messages` request
-with no pagination, so a gap longer than `--limit` is silently truncated. Raise
-the limit past the number of messages you expect, and if the outage is long
-enough that you cannot bound it, say the history is partial rather than
-implying it is complete.
+recent history**: `matrix-read-e2ee.py` returns the last `--limit` events,
+reactions and joins included, and cuts a longer gap without a warning. Raise
+the limit well past the number of messages you expect. The warning `read only X
+of N events, and the history may go on` on stderr means that the read ended
+early. If the outage is long enough that you
+cannot bound it, say the history is partial rather than implying it is complete.
 
 **Liveness is not a one-time check.** A daemon that was running an hour ago
 tells you nothing now. Before reporting anything as "no news from the room", ask

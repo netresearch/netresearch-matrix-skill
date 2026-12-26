@@ -139,5 +139,8 @@ PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${C
 ```
 
 `--notice` marks automation and is exclusive of `--emote`. For a hand-crafted
-`formatted_body` or an `m.image` event, call the homeserver API directly — the
-recipe is in `image-cards.md`.
+`formatted_body`, such as one with `<details>`, write the HTML into a file, add
+`--formatted-body-file "$FILE"`, and pass the plain-text version instead of
+`$MARKDOWN`; the message is encrypted like any other. An `m.image` event needs a
+direct call of the homeserver API; the recipe is in `image-cards.md`. That call
+sends the image unencrypted, also into an encrypted room.

@@ -21,6 +21,9 @@ MESSAGE: Markdown. Prints "Event ID: $..." (--quiet: the id alone, --json: JSON)
 --plaintext sends this one message unencrypted, also in an encrypted room,
 where the homeserver and everyone who joins later can read it: only for a bot
 that cannot decrypt, such as a matrix-hookshot bridge without encryption.
+--formatted-body-file FILE sends the HTML in FILE unchanged as formatted_body,
+encrypted like every message; MESSAGE is then the plain text that notifications
+and clients without HTML show, and is not read as Markdown.
 --debug is accepted and ignored.
 """
 
@@ -88,6 +91,13 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Send unencrypted, also in an encrypted room: only for a bot that cannot decrypt, such as a hookshot bridge without encryption; the homeserver and everyone who joins later can read this message",
     )
+    parser.add_argument(
+        "--formatted-body-file",
+        metavar="FILE",
+        help="Send the HTML in FILE unchanged as formatted_body; MESSAGE is then the plain text and is not read as Markdown (not with --emote or --plaintext)",
+    )
+    # Without this entry argparse completes --format to --formatted-body-file.
+    parser.add_argument("--format", help=argparse.SUPPRESS)
     parser.add_argument("--json", action="store_true", help="Output as JSON")
     parser.add_argument(
         "--quiet", "-q", action="store_true", help="Print only the event id"
@@ -99,6 +109,15 @@ def build_parser() -> argparse.ArgumentParser:
 def translate(args):
     if (args.room is None) == (args.to is None):
         raise Unsupported("give exactly one of ROOM or --to @user:server")
+    if args.format is not None:
+        raise Unsupported(
+            "--format is an option of matrix-send.py; MESSAGE is Markdown here, "
+            "and --formatted-body-file sends your own HTML"
+        )
+    if args.formatted_body_file is not None and (args.emote or args.plaintext):
+        raise Unsupported(
+            "--formatted-body-file cannot be combined with --emote or --plaintext"
+        )
     cli = ["send"]
     if args.to:
         cli += ["--to", args.to]
@@ -117,6 +136,8 @@ def translate(args):
     for flag in ("thread", "reply"):
         if getattr(args, flag):
             cli += ["--" + flag, getattr(args, flag)]
+    if args.formatted_body_file is not None:
+        cli += ["--formatted-body-file", args.formatted_body_file]
     for user in args.mention or []:
         cli += ["--mention", user]
     if args.room is not None:
