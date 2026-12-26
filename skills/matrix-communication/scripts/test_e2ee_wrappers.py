@@ -566,12 +566,19 @@ class TranslationTests(WrapperTestCase):
             [
                 "send",
                 "--notice",
-                "--formatted-body-file",
-                "/tmp/b.html",
+                "--formatted-body-file=/tmp/b.html",
                 "!o:e",
                 "--",
                 "plain",
             ],
+        )
+
+    def test_send_formatted_body_file_named_like_the_separator(self):
+        # The room is looked up in front of the first "--" of the command.
+        self.assertTranslates(
+            "matrix-send-e2ee.py",
+            ["!o:e", "plain", "--formatted-body-file=--"],
+            ["send", "--formatted-body-file=--", "!o:e", "--", "plain"],
         )
 
     def test_send_formatted_body_file_is_refused_with_emote_and_plaintext(self):

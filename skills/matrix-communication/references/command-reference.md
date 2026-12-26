@@ -124,11 +124,19 @@ instead of listing only your own reactions.
 `--limit` counts events of the room, reactions and joins included, so fewer
 messages than `N` come back in a complete read too. The read ends at `N` events
 or at the start of the history. When it ends earlier, for example after 30
-seconds, it prints `warning: read only X of N events, and the history may go on`
-on stderr. This needs
-matrix-e2ee-cli 0.4.2: with a `matrix-watchd.py` started from an older version,
-a read ends at the server's limit (1000 events on Synapse) without a warning, so
-restart the daemon first.
+seconds or because a request after the first one failed, it shows the events it
+has and prints `warning: read only X of N events, and the history may go on` with
+the reason on stderr. The exit status is 0 in this case too, so check stderr.
+The missing events are the older ones; run the command again to try for them. If
+the first request fails or has no answer after 30 seconds, the read ends with
+`error: cannot fetch messages: …` and shows no events.
+
+This needs matrix-e2ee-cli 0.4.3. With a `matrix-watchd.py` started from 0.4.2, a
+failed later request ends the read with the same error; with one from an older
+version, a read ends at the server's limit (1000 events on Synapse) without a
+warning. If a daemon was already running before the upgrade to 0.4.3, restart it
+once: `matrix-watchd.py --stop`, then `--start`. `--status` shows no version;
+compare its `uptime` with the time of the upgrade.
 
 `--json` output carries `format` and `formatted_body` next to `body` when the
 event has them. `body` is only the plain-text fallback and can differ from what

@@ -106,7 +106,7 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def translate(args):
+def check_options(args) -> None:
     if (args.room is None) == (args.to is None):
         raise Unsupported("give exactly one of ROOM or --to @user:server")
     if args.format is not None:
@@ -118,6 +118,10 @@ def translate(args):
         raise Unsupported(
             "--formatted-body-file cannot be combined with --emote or --plaintext"
         )
+
+
+def translate(args):
+    check_options(args)
     cli = ["send"]
     if args.to:
         cli += ["--to", args.to]
@@ -137,7 +141,8 @@ def translate(args):
         if getattr(args, flag):
             cli += ["--" + flag, getattr(args, flag)]
     if args.formatted_body_file is not None:
-        cli += ["--formatted-body-file", args.formatted_body_file]
+        # One argument: a file named "--" must not look like the separator.
+        cli.append(f"--formatted-body-file={args.formatted_body_file}")
     for user in args.mention or []:
         cli += ["--mention", user]
     if args.room is not None:
